@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify</title>
+    <link rel="stylesheet" type="text/css" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+</head>
+
+<body>
+    <div class="container">
+        <!-- Barra Lateral -->
+        <aside class="barra-lateral">
+            <div class="espacador-20"></div>
+            <nav class="menu-navegacao" aria-label="Navegação principal">
+                <ul>
+                    <li>
+                        <a href="#" aria-label="Ir para a página inicial">
+                            <img src="assets/Home.svg" alt="Ícone de casa" class="filtro-cinza">
+                            <span>Início</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" aria-label="Buscar músicas">
+                            <img src="assets/Search.svg" alt="Ícone de busca" class="filtro-cinza">
+                            <span>Buscar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" aria-label="Acessar sua biblioteca">
+                            <img src="assets/YourLibrary.svg" alt="Ícone de biblioteca" class="filtro-cinza">
+                            <span>Sua Biblioteca</span>
+                        </a>
+                    </li>
+                    <div class="espacador-30"></div>
+                    <li>
+                        <a href="#" aria-label="Criar nova playlist">
+                            <img src="assets/CreatePlaylist.svg" alt="Ícone de criar playlist" class="filtro-cinza">
+                            <span>Criar Playlist</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" aria-label="Ver músicas curtidas">
+                            <img src="assets/Like.svg" alt="Ícone de coração" class="filtro-cinza">
+                            <span>Músicas Curtidas</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <hr class="separador">
+            
+            <div class="espacador-20"></div>
+            <nav class="menu-playlists" aria-label="Navegação de playlists">
+                <ul>
+                    <li><a href="#"><span>Vibrações Relaxantes</span></a></li>
+                    <li><a href="#"><span>Sucessos do Verão</span></a></li>
+                    <li><a href="#"><span>Motivação para Treinar</span></a></li>
+                    <li><a href="#"><span>Hora da Festa</span></a></li>
+                    <li><a href="#"><span>Viagem na Estrada</span></a></li>
+                    <li><a href="#"><span>Obras-Primas Clássicas</span></a></li>
+                    <li><a href="#"><span>Jazz para Relaxar</span></a></li>
+                    <li><a href="#"><span>Rap e Hip-Hop</span></a></li>
+                    <li><a href="#"><span>Clássicos do Rock</span></a></li>
+                    <li><a href="#"><span>Despertar Matinal</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="capa-musica-atual">
+                <img src="img/song-cover.jpeg" alt="Capa da música atual">
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="conteudo-principal">
+            <header class="cabecalho-playlist">
+                <div class="topo-playlist">
+                    <div class="navegacao-playlist">
+                        <button class="botao-navegacao" aria-label="Voltar">
+                            <img src="assets/LeftArrow.svg" alt="Seta para esquerda">
+                        </button>
+                        <button class="botao-navegacao" aria-label="Avançar">
+                            <img src="assets/RightArrow.svg" alt="Seta para direita">
+                        </button>
+                    </div>
+                    <div class="perfil-usuario">
+                        <button class="botao-perfil" aria-label="Abrir perfil">
+                            <img src="assets/Profile.svg" alt="Ícone de perfil">
+                        </button>
+                        <span>Matheus Batista</span>
+                    </div>
+                </div>
+                
+                <div class="conteudo-playlist">
+                    <div class="capa-playlist">
+                        <img src="img/playlist-cover.png" alt="Capa da playlist Classic Road Trip Songs">
+                    </div>
+                    <div class="info-playlist">
+                        <div class="visibilidade-playlist">PLAYLIST PÚBLICA</div>
+                        <h1 class="titulo-playlist">Músicas Clássicas para Viagem</h1>
+                        <p class="descricao-playlist">Uma trilha sonora para alimentar seu bom humor enquanto está na estrada.</p>
+                        <div class="espacador-10"></div>
+                        <div class="estatisticas-playlist">
+                            <img src="assets/spotify-logo.png" width="24" height="24" alt="Logo do Spotify">
+                            <span> Spotify ·</span>
+                            <span>5.131.321 curtidas · </span>
+                            <span>100 músicas, </span>
+                            <span>6h 57min </span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="container-musicas-playlist" aria-label="Lista de músicas da playlist">
+                <div class="botoes-playlist">
+                    <div class="botoes-esquerda">
+                        <button class="botao-reproduzir-pausar" aria-label="Pausar reprodução">
+                            <img src="assets/Pause.svg" alt="Ícone de pausa">
+                        </button>
+                        <button class="botao-curtir" aria-label="Descurtir música">
+                            <img src="assets/FiiledLike.svg" alt="Ícone de coração preenchido" class="cor-spotify">
+                        </button>
+                        <button class="botao-download" aria-label="Baixar música">
+                            <img src="assets/Download.svg" alt="Ícone de download">
+                        </button>
+                        <button class="botao-mais-opcoes" aria-label="Mais opções">
+                            <img src="assets/ThreeDots.svg" alt="Ícone de três pontos">
+                        </button>
+                    </div>
+                    <div class="botoes-direita">
+                        <button class="botao-buscar" aria-label="Buscar na playlist">
+                            <img src="assets/Search.svg" alt="Ícone de busca">
+                        </button>
+                        <div class="ordenacao-playlist">
+                            Ordem Personalizada
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lista-musicas-playlist">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Título</th>
+                                <th scope="col">Álbum</th>
+                                <th scope="col">Data de Adição</th>
+                                <th scope="col">
+                                    <img src="assets/Duration.svg" alt="Ícone de duração">
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td class="titulo-musica">
+                                    <div class="imagem-musica">
+                                        <img src="img/song-cover.jpeg" alt="Capa da música">
+                                    </div>
+                                    <div class="info-musica">
+                                        <div class="nome-musica">Young as the Morning Old as the Sea</div>
+                                        <div class="artista-musica">Passenger</div>
+                                    </div>
+                                </td>
+                                <td class="album-musica">Young as the Morning Old as the Sea</td>
+                                <td class="data-adicao-musica">31 de Maio de 2025</td>
+                                <td class="duracao-musica">3:26</td>
+                            </tr>
+                            
+                            <!-- Repetindo algumas músicas para demonstração -->
+                            <tr>
+                                <td>2</td>
+                                <td class="titulo-musica">
+                                    <div class="imagem-musica">
+                                        <img src="img/song-cover.jpeg" alt="Capa da música">
+                                    </div>
+                                    <div class="info-musica">
+                                        <div class="nome-musica">Let Her Go</div>
+                                        <div class="artista-musica">Passenger</div>
+                                    </div>
+                                </td>
+                                <td class="album-musica">All the Little Lights</td>
+                                <td class="data-adicao-musica">15 de Junho de 2025</td>
+                                <td class="duracao-musica">4:12</td>
+                            </tr>
+                            
+                            <tr>
+                                <td>3</td>
+                                <td class="titulo-musica">
+                                    <div class="imagem-musica">
+                                        <img src="img/song-cover.jpeg" alt="Capa da música">
+                                    </div>
+                                    <div class="info-musica">
+                                        <div class="nome-musica">Scare Away the Dark</div>
+                                        <div class="artista-musica">Passenger</div>
+                                    </div>
+                                </td>
+                                <td class="album-musica">Whispers</td>
+                                <td class="data-adicao-musica">22 de Julho de 2025</td>
+                                <td class="duracao-musica">4:44</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Player de Rodapé -->
+    <footer class="player-rodape">
+        <div class="player-esquerda">
+            <div class="info-musica-atual">
+                <div class="nome-musica-atual">Young as the Morning Old as the Sea</div>
+                <div class="artista-musica-atual">Passenger</div>
+            </div>
+            <button class="botao-curtir-musica-atual" aria-label="Descurtir música atual">
+                <img src="assets/FiiledLike.svg" alt="Ícone de coração preenchido" class="cor-spotify" style="height: 18px; width: 18px;">
+            </button>
+        </div>
+        
+        <div class="player-centro">
+            <div class="controles-principais">
+                <button class="botao-aleatorio" aria-label="Ativar reprodução aleatória">
+                    <img src="assets/Shuffle.svg" alt="Ícone de aleatório" class="filtro-cinza" style="height: 18px; width: 18px;">
+                </button>
+                <button class="botao-anterior" aria-label="Música anterior">
+                    <img src="assets/Previous.svg" alt="Ícone de anterior" class="filtro-cinza" style="height: 18px; width: 18px;">
+                </button>
+                <button class="botao-pausar" aria-label="Pausar música">
+                    <span class="container-botao-pausa" style="height: 18px; width: 18px;">
+                        <img src="assets/Pause.svg" alt="Ícone de pausa">
+                    </span>
+                </button>
+                <button class="botao-proximo" aria-label="Próxima música">
+                    <img src="assets/Next.svg" alt="Ícone de próximo" class="filtro-cinza" style="height: 18px; width: 18px;">
+                </button>
+                <button class="botao-repetir" aria-label="Ativar repetição">
+                    <img src="assets/Repeat.svg" alt="Ícone de repetir" class="filtro-cinza" style="height: 18px; width: 18px;">
+                </button>
+            </div>
+            <div class="barra-progresso">
+                <div class="tempo-atual">1:33</div>
+                <div class="controle-deslizante">
+                    <input type="range" min="1" max="100" value="30" aria-label="Progresso da música">
+                </div>
+                <div class="tempo-total">4:34</div>
+            </div>
+        </div>
+        
+        <div class="player-direita">
+            <div class="controles-adicionais" style="justify-content: center;">
+                <button class="botao-letra" aria-label="Mostrar letra" style="height: 18px; width: 18px;">
+                    <img src="assets/Lyrics.svg" alt="Ícone de letra" style="height: 18; width: 18px;">
+                </button>
+                <button class="botao-fila" aria-label="Abrir fila de reprodução" style="height: 18px; width: 18px;">
+                    <img src="assets/Queue.svg" class="filtro-img" alt="Ícone de fila" style="height: 18; width: 18px;">
+                </button>
+                <button class="botao-conectar" aria-label="Conectar a dispositivo" style="height: 18px; width: 18px;">
+                    <img src="assets/Connect to a device.svg" class="filtro-img" alt="Ícone de conectar" style="height: 18; width: 18px;">
+                </button>
+                <button class="botao-volume" aria-label="Ajustar volume" style="height: 18px; width: 18px;">
+                    <img src="assets/Volume.svg" class="filtro-img" alt="Ícone de volume" style="height: 18; width: 18px;">
+                </button>
+                <div class="controle-volume">
+                    <input type="range" min="1" max="100" value="30" aria-label="Controle de volume">
+                </div>
+                <button class="botao-tela-cheia" aria-label="Tela cheia" style="height: 18px; width: 18px;">
+                    <img src="assets/Full screen.svg" class="filtro-img" alt="Ícone de tela cheia" style="height: 18; width: 18px;">
+                </button>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

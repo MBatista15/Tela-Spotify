@@ -1,0 +1,756 @@
+/* Variáveis e Configurações Globais - ATUALIZADO SPOTIFY */
+:root {
+    --verde-spotify: #1DB954;
+    --altura-rodape: 90px;
+    --preto-spotify: #000000;
+    --preto-escuro: #121212;
+    --cinza-escuro: #181818;
+    --cinza-medio: #282828;
+    --cinza-claro-spotify: #b3b3b3;
+    --cinza-texto-spotify: #ffffffb3;
+    --branco: #ffffff;
+    --fonte-circular: "Circular Std", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Reset e Configurações Básicas - CORRIGIDO */
+html, body {
+    user-select: none;
+    cursor: default;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--fonte-circular);
+    background-color: var(--preto-spotify);
+    color: var(--branco);
+}
+
+.container {
+    -webkit-app-region: drag;
+    height: calc(100vh - var(--altura-rodape));
+    display: flex;
+}
+
+/* Elementos que NÃO devem ser arrastáveis - ATUALIZADO */
+button, 
+input, 
+a, 
+[role="button"],
+.botao-navegacao,
+.botao-perfil,
+.botao-reproduzir-pausar,
+.botao-curtir,
+.botao-download,
+.botao-mais-opcoes,
+.botao-buscar,
+.botao-curtir-musica-atual,
+.botao-aleatorio,
+.botao-anterior,
+.botao-pausar,
+.botao-proximo,
+.botao-repetir,
+.botao-letra,
+.botao-fila,
+.botao-conectar,
+.botao-volume,
+.botao-tela-cheia,
+.menu-navegacao ul li a,
+.menu-playlists ul li a,
+.controle-deslizante input[type="range"],
+.controle-volume input[type="range"],
+.lista-musicas-playlist table tr,
+.lista-musicas-playlist table tr * {
+    -webkit-app-region: no-drag;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    user-select: auto;
+}
+
+body {
+    max-height: 100vh;
+    height: 100vh;
+}
+
+/* BARRA LATERAL - SPOTIFY EXATO */
+.barra-lateral {
+    background-color: var(--preto-escuro);
+    width: 241px; /* Largura exata do Spotify */
+    padding: 24px 8px 12px 8px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.espacador-20 {
+    height: 20px;
+}
+
+.espacador-30 {
+    height: 30px;
+}
+
+.espacador-10 {
+    height: 10px;
+}
+
+/* NAVEGAÇÃO - SPOTIFY EXATO */
+.menu-navegacao {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+}
+
+.filtro-cinza {
+    filter: invert(0.7); /* Filtro mais próximo do Spotify */
+}
+
+.menu-navegacao ul,
+.menu-playlists ul {
+    width: 100%;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.menu-navegacao ul li img {
+    width: 24px;
+    height: 24px;
+}
+
+.menu-navegacao ul li,
+.menu-playlists ul li {
+    padding: 4px 8px; /* Padding exato do Spotify */
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.menu-navegacao ul li:hover,
+.menu-playlists ul li:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-navegacao ul li a,
+.menu-playlists ul li a {
+    text-decoration: none;
+    color: var(--cinza-claro-spotify);
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    height: 40px;
+}
+
+.menu-navegacao ul li a span {
+    margin-left: 16px; /* Espaçamento exato do Spotify */
+}
+
+/* Item ativo - SPOTIFY EXATO */
+.menu-navegacao ul li:first-child a {
+    color: var(--branco);
+}
+
+.menu-navegacao ul li:first-child a img {
+    filter: invert(1);
+}
+
+/* Separador */
+.separador {
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 8px 0;
+}
+
+/* PLAYLISTS - SPOTIFY EXATO */
+.menu-playlists ul li a {
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--cinza-claro-spotify);
+}
+
+.menu-playlists ul li a span {
+    margin-left: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Capa da Música Atual */
+.capa-musica-atual img {
+    position: absolute;
+    width: calc(100% - 16px);
+    bottom: var(--altura-rodape);
+    left: 8px;
+    border-radius: 4px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.conteudo-principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(180deg, #404040 0%, var(--preto-escuro) 400px);
+}
+
+/* CABEÇALHO DA PLAYLIST - SPOTIFY EXATO */
+.cabecalho-playlist {
+    padding: 16px 32px 24px 32px;
+    background: linear-gradient(180deg, rgba(84, 58, 136, 0.8) 0%, rgba(84, 58, 136, 0.6) 50%, var(--preto-escuro) 100%);
+}
+
+.topo-playlist {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.navegacao-playlist {
+    display: flex;
+    align-items: center;
+}
+
+.botao-navegacao {
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    margin-right: 16px;
+}
+
+.botao-navegacao:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.perfil-usuario {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 23px;
+    color: var(--branco);
+    padding: 2px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.botao-perfil {
+    background-color: var(--cinza-escuro);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+}
+
+.perfil-usuario span {
+    padding: 0 12px 0 8px;
+}
+
+/* CONTEÚDO DA PLAYLIST - SPOTIFY EXATO */
+.conteudo-playlist {
+    display: flex;
+    align-items: flex-end;
+    margin-top: 0;
+}
+
+.capa-playlist img {
+    width: 192px;
+    height: 192px;
+    box-shadow: 0 4px 60px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    margin-right: 24px;
+}
+
+.info-playlist {
+    color: var(--branco);
+    flex: 1;
+}
+
+.visibilidade-playlist {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.titulo-playlist {
+    font-size: 72px;
+    font-weight: 900;
+    margin: 8px 0;
+    line-height: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.04em;
+}
+
+.descricao-playlist {
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 16px;
+    color: var(--cinza-texto-spotify);
+    line-height: 1.5;
+}
+
+.estatisticas-playlist {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--cinza-texto-spotify);
+}
+
+.estatisticas-playlist img {
+    margin-right: 8px;
+}
+
+.estatisticas-playlist span:first-of-type {
+    font-weight: 700;
+    color: var(--branco);
+}
+
+/* CONTAINER DE MÚSICAS - SPOTIFY EXATO */
+.container-musicas-playlist {
+    flex: 1;
+    padding: 0 32px 32px 32px;
+    background: linear-gradient(180deg, transparent 0%, var(--preto-escuro) 100%);
+    overflow-y: auto;
+}
+
+/* BOTÕES DA PLAYLIST - SPOTIFY EXATO */
+.botoes-playlist {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    margin-top: 24px;
+}
+
+.botoes-esquerda,
+.botoes-direita {
+    display: flex;
+    align-items: center;
+}
+
+.botao-reproduzir-pausar {
+    background-color: var(--verde-spotify);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin-right: 32px;
+}
+
+.botao-reproduzir-pausar:hover {
+    transform: scale(1.06);
+}
+
+.botao-curtir,
+.botao-download,
+.botao-mais-opcoes,
+.botao-buscar {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 16px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.botao-curtir:hover,
+.botao-download:hover,
+.botao-mais-opcoes:hover,
+.botao-buscar:hover {
+    opacity: 1;
+}
+
+.cor-spotify {
+    color: var(--verde-spotify);
+}
+
+.ordenacao-playlist {
+    color: var(--cinza-claro-spotify);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* LISTA DE MÚSICAS - SPOTIFY EXATO */
+.lista-musicas-playlist {
+    margin-top: 0;
+}
+
+.lista-musicas-playlist table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.lista-musicas-playlist table tr td,
+.lista-musicas-playlist table tr th {
+    padding: 8px 16px;
+    color: var(--cinza-claro-spotify);
+    text-align: left;
+    font-size: 14px;
+    font-weight: 400;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lista-musicas-playlist table tr th {
+    font-weight: 400;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 16px;
+}
+
+.lista-musicas-playlist table tr th:first-child {
+    width: 16px;
+    text-align: center;
+}
+
+.lista-musicas-playlist table tr th:nth-child(2) {
+    width: 40%;
+}
+
+.lista-musicas-playlist table tr th:last-child {
+    width: 60px;
+    text-align: center;
+}
+
+/* ESTILOS DAS MÚSICAS - SPOTIFY EXATO */
+.titulo-musica {
+    display: flex;
+    align-items: center;
+}
+
+.imagem-musica img {
+    width: 40px;
+    height: 40px;
+    border-radius: 2px;
+    margin-right: 16px;
+}
+
+.info-musica {
+    display: flex;
+    flex-direction: column;
+}
+
+.nome-musica {
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--branco);
+    margin-bottom: 4px;
+}
+
+.artista-musica,
+.album-musica,
+.data-adicao-musica,
+.duracao-musica {
+    font-size: 14px;
+    color: var(--cinza-claro-spotify);
+}
+
+.artista-musica:hover {
+    color: var(--branco);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Efeito hover nas linhas da tabela - SPOTIFY EXATO */
+.lista-musicas-playlist table tr {
+    transition: background-color 0.2s;
+}
+
+.lista-musicas-playlist table tr:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* PLAYER DE RODAPÉ - SPOTIFY EXATO */
+.player-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    background-color: var(--cinza-escuro);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: var(--altura-rodape);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* LADO ESQUERDO DO PLAYER - SPOTIFY EXATO */
+.player-esquerda {
+    display: flex;
+    align-items: center;
+    width: 30%;
+    min-width: 180px;
+}
+
+.info-musica-atual {
+    min-width: 0;
+    margin-right: 16px;
+}
+
+.nome-musica-atual {
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--branco);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.artista-musica-atual {
+    font-size: 11px;
+    color: var(--cinza-claro-spotify);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.botao-curtir-musica-atual {
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.botao-curtir-musica-atual:hover {
+    opacity: 1;
+}
+
+/* CENTRO DO PLAYER - SPOTIFY EXATO */
+.player-centro {
+    width: 40%;
+    max-width: 722px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.controles-principais {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 16px;
+}
+
+.controles-principais button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.controles-principais button:hover {
+    opacity: 1;
+}
+
+.botao-pausar {
+    margin: 0;
+}
+
+.container-botao-pausa {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    background-color: var(--branco);
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.container-botao-pausa:hover {
+    transform: scale(1.06);
+}
+
+.container-botao-pausa img {
+    filter: invert(0);
+    width: 16px;
+    height: 16px;
+}
+
+.barra-progresso {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+}
+
+.tempo-atual,
+.tempo-total {
+    font-size: 11px;
+    color: var(--cinza-claro-spotify);
+    min-width: 40px;
+}
+
+.tempo-atual {
+    text-align: right;
+}
+
+.tempo-total {
+    text-align: left;
+}
+
+.controle-deslizante {
+    flex: 1;
+}
+
+/* ESTILIZAÇÃO INPUT RANGE - SPOTIFY EXATO */
+.controle-deslizante input[type="range"],
+.controle-volume input[type="range"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background-color: #5e5e5e;
+    border-radius: 2px;
+    outline: none;
+    margin: 0;
+}
+
+.controle-deslizante input[type="range"]::-webkit-slider-thumb,
+.controle-volume input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background-color: var(--branco);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.controle-deslizante:hover input[type="range"]::-webkit-slider-thumb,
+.controle-volume:hover input[type="range"]::-webkit-slider-thumb {
+    opacity: 1;
+}
+
+.controle-deslizante input[type="range"]::-moz-range-thumb,
+.controle-volume input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background-color: var(--branco);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.controle-deslizante:hover input[type="range"]::-moz-range-thumb,
+.controle-volume:hover input[type="range"]::-moz-range-thumb {
+    opacity: 1;
+}
+
+.controle-deslizante input[type="range"]::-webkit-slider-track,
+.controle-volume input[type="range"]::-webkit-slider-track {
+    width: 100%;
+    height: 4px;
+    background-color: #5e5e5e;
+    border-radius: 2px;
+    border: none;
+}
+
+.controle-deslizante input[type="range"]::-moz-range-track,
+.controle-volume input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 4px;
+    background-color: #5e5e5e;
+    border-radius: 2px;
+    border: none;
+}
+
+/* LADO DIREITO DO PLAYER - SPOTIFY EXATO */
+.player-direita {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+    min-width: 200px;
+}
+
+.controles-adicionais {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.controles-adicionais button {
+    justify-content: flex-start;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.controles-adicionais button:hover {
+    opacity: 1;
+}
+
+.controle-volume {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 125px;
+}
+
+.controle-volume input[type="range"] {
+    width: 100%;
+}
+
+/* Estados de foco para acessibilidade */
+button:focus,
+input:focus {
+    outline: 2px solid var(--verde-spotify);
+    outline-offset: 2px;
+}
+
+/* Scrollbar personalizada - SPOTIFY EXATO */
+.barra-lateral::-webkit-scrollbar,
+.container-musicas-playlist::-webkit-scrollbar {
+    width: 12px;
+}
+
+.barra-lateral::-webkit-scrollbar-track,
+.container-musicas-playlist::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.barra-lateral::-webkit-scrollbar-thumb,
+.container-musicas-playlist::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+}
+
+.barra-lateral::-webkit-scrollbar-thumb:hover,
+.container-musicas-playlist::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
